@@ -55,7 +55,7 @@ const ICONS: Record<string, React.ReactNode> = {
 
 export default function Amenities() {
   return (
-    <section id="amenities" className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+    <section id="amenities" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <Reveal className="mb-12 text-center">
         <span className="text-xs font-semibold uppercase tracking-[0.3em] text-neon-cyan">The Lounge</span>
         <h2 className="mt-3 font-display text-4xl font-black text-white sm:text-5xl">
