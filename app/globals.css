@@ -43,7 +43,12 @@ body {
   background-image:
     radial-gradient(circle at 50% -10%, rgba(57, 255, 20, 0.06), transparent 55%),
     radial-gradient(circle at 100% 0%, rgba(34, 211, 238, 0.05), transparent 45%);
-  background-attachment: fixed;
+}
+
+/* Parallax-style fixed bg only on desktop — `fixed` repaints every scroll
+   frame on mobile (esp. iOS) and causes jank. */
+@media (min-width: 768px) {
+  body { background-attachment: fixed; }
 }
 
 /* ----- custom neon scrollbar ----- */
@@ -63,10 +68,18 @@ body {
 
 /* Glassmorphism surface */
 .glass {
-  background: rgba(26, 26, 26, 0.55);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
   border: 1px solid var(--hairline);
+}
+/* Lighter blur on phones — large backdrop-filter areas are costly on mobile GPUs */
+@media (max-width: 767px) {
+  .glass {
+    background: rgba(22, 22, 22, 0.82);
+    backdrop-filter: blur(7px) saturate(130%);
+    -webkit-backdrop-filter: blur(7px) saturate(130%);
+  }
 }
 
 /* Neon outline + soft outer glow, color driven by --glow */

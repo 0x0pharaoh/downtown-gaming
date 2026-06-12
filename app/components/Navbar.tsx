@@ -31,7 +31,8 @@ export default function Navbar() {
             width={150}
             height={100}
             unoptimized
-            className="h-25 w-32 rounded-md object-contain"
+            priority
+            className="h-10 w-auto rounded-md object-contain sm:h-12 lg:h-14"
           />
         </a>
 

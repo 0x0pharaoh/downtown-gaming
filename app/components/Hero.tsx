@@ -39,7 +39,7 @@ export default function Hero() {
       {/* ASSET: optional hero backdrop photo (very faint) */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-cover bg-center opacity-[0.12]"
+        className="absolute inset-0 hidden bg-cover bg-center opacity-[0.12] sm:block"
         style={{ backgroundImage: "url(/hero-section.jpg)" }}
       />
       {/* animated pixel grid */}
@@ -52,8 +52,8 @@ export default function Hero() {
       />
 
       {/* floating ambient neon blobs */}
-      <div aria-hidden className="animate-float-slow absolute -left-10 top-1/4 h-64 w-64 rounded-full bg-[#39ff14]/10 blur-[90px]" />
-      <div aria-hidden className="animate-float-slow absolute -right-10 bottom-1/4 h-72 w-72 rounded-full bg-[#22d3ee]/10 blur-[100px]" style={{ animationDelay: "-3s" }} />
+      <div aria-hidden className="animate-float-slow absolute -left-10 top-1/4 h-44 w-44 rounded-full bg-[#39ff14]/10 blur-[55px] sm:h-64 sm:w-64 sm:blur-[90px]" />
+      <div aria-hidden className="animate-float-slow absolute -right-10 bottom-1/4 h-48 w-48 rounded-full bg-[#22d3ee]/10 blur-[60px] sm:h-72 sm:w-72 sm:blur-[100px]" style={{ animationDelay: "-3s" }} />
 
       {/* cursor-follow glow */}
       <motion.div

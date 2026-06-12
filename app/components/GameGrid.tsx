@@ -20,7 +20,7 @@ export default function GameGrid() {
   }, [active]);
 
   return (
-    <section id="games" className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+    <section id="games" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <Reveal className="mb-12 text-center">
         <span className="text-xs font-semibold uppercase tracking-[0.3em] text-neon-cyan">
           Featured
@@ -69,6 +69,10 @@ function GameCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
     ry.set(0);
   };
 
+  // Only animated GIFs need `unoptimized`; static posters get resized/served
+  // as modern formats by next/image (big mobile weight + sharpness win).
+  const isGif = !!game.image && /\.gif$/i.test(game.image);
+
   return (
     <motion.button
       type="button"
@@ -84,14 +88,14 @@ function GameCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
       transition={{ type: "spring", stiffness: 260, damping: 20 }}
       className="group relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-surface text-left [transform-style:preserve-3d]"
     >
-      {/* poster */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden">
+      {/* poster — wider crop on phones so landscape gifs aren't over-zoomed */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[4/5]">
         {game.image ? (
           <Image
             src={game.image}
             alt={game.title}
             fill
-            unoptimized
+            unoptimized={isGif}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -122,7 +126,7 @@ function GameCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
       </div>
 
       {/* meta */}
-      <div className="relative z-[1] -mt-16 p-5" style={{ transform: "translateZ(40px)" }}>
+      <div className="relative z-[1] p-5">
         <span
           className="inline-block rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest"
           style={{ color: game.accent, background: `rgba(${game.rgb}, 0.12)`, border: `1px solid rgba(${game.rgb},0.4)` }}
@@ -145,6 +149,7 @@ function GameCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
 /* ------------------------------ modal ------------------------------ */
 
 function GameModal({ game, onClose }: { game: Game; onClose: () => void }) {
+  const isGif = !!game.image && /\.gif$/i.test(game.image);
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -160,12 +165,12 @@ function GameModal({ game, onClose }: { game: Game; onClose: () => void }) {
         transition={{ type: "spring", stiffness: 280, damping: 24 }}
         onClick={(e) => e.stopPropagation()}
         style={{ "--glow": game.rgb } as CSSVars}
-        className="neon-border relative w-full max-w-3xl overflow-hidden rounded-2xl bg-surface md:grid md:grid-cols-2"
+        className="neon-border relative max-h-[90vh] w-full max-w-3xl overflow-y-auto overflow-x-hidden rounded-2xl bg-surface md:grid md:grid-cols-2"
       >
         {/* poster side */}
         <div className="relative aspect-[16/10] md:aspect-auto md:h-full">
           {game.image ? (
-            <Image src={game.image} alt={game.title} fill unoptimized sizes="(max-width:768px) 100vw, 384px" className="object-cover" />
+            <Image src={game.image} alt={game.title} fill unoptimized={isGif} sizes="(max-width:768px) 100vw, 384px" className="object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center" style={{ background: game.gradient }}>
               <span className="font-display text-7xl font-black text-white/80">

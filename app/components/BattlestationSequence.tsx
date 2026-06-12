@@ -47,8 +47,10 @@ export default function BattlestationSequence() {
     ctx.fillStyle = CHARCOAL;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     if (!img || !img.complete || img.naturalWidth === 0) return;
-    // cover-fit, centered
-    const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+    // cover on desktop; contain on phones so the landscape controller shows in
+    // full (charcoal letterbox bars blend with the bg) instead of harsh crop.
+    const fit = window.innerWidth < 768 ? Math.min : Math.max;
+    const scale = fit(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
     const dw = img.naturalWidth * scale;
     const dh = img.naturalHeight * scale;
     ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
@@ -57,7 +59,7 @@ export default function BattlestationSequence() {
   const sizeCanvas = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
     canvas.width = Math.floor(canvas.clientWidth * dpr);
     canvas.height = Math.floor(canvas.clientHeight * dpr);
   };
@@ -120,7 +122,7 @@ export default function BattlestationSequence() {
 
   return (
     // ~360vh tall wrapper gives the pinned canvas room to scrub.
-    <section id="build" ref={containerRef} className="relative h-[360vh] bg-charcoal">
+    <section id="build" ref={containerRef} className="relative h-[240vh] bg-charcoal sm:h-[360vh]">
       <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 

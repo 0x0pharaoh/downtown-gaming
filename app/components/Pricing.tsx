@@ -8,7 +8,7 @@ import type { CSSVars } from "@/app/lib/css";
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
+    <section id="pricing" className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <Reveal className="mb-12 text-center">
         <span className="text-xs font-semibold uppercase tracking-[0.3em] text-neon-cyan">Packages</span>
         <h2 className="mt-3 font-display text-4xl font-black text-white sm:text-5xl">
