@@ -19,6 +19,12 @@ export const metadata: Metadata = {
   description:
     "Local gaming lounge with RTX PC rigs, PS5 Pro & Xbox stations, a loaded snack bar, and weekly tournaments. Book your slot at Downtown Gaming Cafe.",
   keywords: ["gaming cafe", "esports lounge", "PS5", "PC gaming", "tournaments", "Downtown Gaming"],
+  // Logo is gif-only — use the animated glow logo as the site/app icon too.
+  icons: {
+    icon: "/ogo_glow-2.gif",
+    shortcut: "/ogo_glow-2.gif",
+    apple: "/ogo_glow-2.gif",
+  },
 };
 
 export const viewport: Viewport = {
