@@ -1,26 +1,208 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/*  Downtown Gaming Cafe — global theme                                */
+/*  Charcoal base + neon accent system. Per-game accents are applied   */
+/*  inline via the `--glow` CSS var on individual cards.               */
+/* ------------------------------------------------------------------ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --charcoal: #121212;
+  --charcoal-2: #1a1a1a;
+  --surface: #232323;
+  --surface-2: #1a1a1a;
+  --hairline: rgba(255, 255, 255, 0.08);
 }
 
+/* Static design tokens -> also generate utilities (bg-charcoal, text-surface…) */
+@theme {
+  --color-charcoal: #121212;
+  --color-charcoal-2: #1a1a1a;
+  --color-surface: #232323;
+  --color-surface-2: #1a1a1a;
+  --color-neon: #39ff14;
+  --color-neon-cyan: #22d3ee;
+}
+
+/* Font vars are set on <html> by next/font, so inline them */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-orbitron);
+  --font-sans: var(--font-rajdhani);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--charcoal);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  /* faint pixel-glow grid behind everything */
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(57, 255, 20, 0.06), transparent 55%),
+    radial-gradient(circle at 100% 0%, rgba(34, 211, 238, 0.05), transparent 45%);
+  background-attachment: fixed;
+}
+
+/* ----- custom neon scrollbar ----- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--charcoal); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--neon-cyan), #0e7490);
+  border-radius: 99px;
+  border: 2px solid var(--charcoal);
+}
+
+::selection { background: rgba(57, 255, 20, 0.3); color: #fff; }
+
+/* ================================================================== */
+/*  Utility classes (composed in components)                          */
+/* ================================================================== */
+
+/* Glassmorphism surface */
+.glass {
+  background: rgba(26, 26, 26, 0.55);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--hairline);
+}
+
+/* Neon outline + soft outer glow, color driven by --glow */
+.neon-border {
+  border: 1px solid rgba(var(--glow, 57, 255, 20), 0.45);
+  box-shadow:
+    0 0 0 1px rgba(var(--glow, 57, 255, 20), 0.1),
+    0 0 18px -4px rgba(var(--glow, 57, 255, 20), 0.45);
+}
+
+.text-glow {
+  text-shadow: 0 0 14px rgba(var(--glow, 57, 255, 20), 0.55);
+}
+
+/* CRT scanline overlay — drop inside a relatively-positioned parent */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.035) 0px,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+  z-index: 2;
+}
+
+/* Pixel/grid texture overlay */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 40%, #000 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 10%, transparent 75%);
+}
+
+/* ================================================================== */
+/*  Marquee                                                           */
+/* ================================================================== */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ================================================================== */
+/*  Glitch headline (RGB split)                                       */
+/* ================================================================== */
+.glitch {
+  position: relative;
+  color: #fff;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0);
+}
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff003c;
+  animation: glitch-top 2.6s infinite linear alternate-reverse;
+}
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 #00fff9, 2px 2px #ff003c;
+  animation: glitch-bottom 1.9s infinite linear alternate-reverse;
+}
+@keyframes glitch-top {
+  0%   { clip-path: inset(0 0 82% 0); }
+  20%  { clip-path: inset(20% 0 50% 0); }
+  40%  { clip-path: inset(60% 0 20% 0); }
+  60%  { clip-path: inset(10% 0 70% 0); }
+  80%  { clip-path: inset(45% 0 35% 0); }
+  100% { clip-path: inset(70% 0 10% 0); }
+}
+@keyframes glitch-bottom {
+  0%   { clip-path: inset(75% 0 5% 0); }
+  20%  { clip-path: inset(35% 0 45% 0); }
+  40%  { clip-path: inset(55% 0 25% 0); }
+  60%  { clip-path: inset(15% 0 65% 0); }
+  80%  { clip-path: inset(60% 0 30% 0); }
+  100% { clip-path: inset(25% 0 55% 0); }
+}
+
+/* CRT flicker for hero text reveal */
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 80%, 100% { opacity: 1; }
+  20%, 22%, 24% { opacity: 0.55; }
+}
+.animate-flicker { animation: flicker 3.5s infinite; }
+
+/* Floating ambient blobs */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50%      { transform: translateY(-22px) translateX(12px); }
+}
+.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+
+/* "Popular" badge shine sweep */
+@keyframes shine {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(220%) skewX(-20deg); }
+}
+.animate-shine { animation: shine 3s ease-in-out infinite; }
+
+/* Soft pulsing glow for CTA / popular card */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 22px -6px rgba(var(--glow, 57, 255, 20), 0.65); }
+  50%      { box-shadow: 0 0 38px 2px rgba(var(--glow, 57, 255, 20), 0.85); }
+}
+.animate-pulse-glow { animation: pulse-glow 2.4s ease-in-out infinite; }
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .glitch::before,
+  .glitch::after,
+  .animate-flicker,
+  .animate-float-slow,
+  .animate-shine,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
 }
