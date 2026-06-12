@@ -79,13 +79,13 @@ export default function Hero() {
         <motion.h1 variants={rise} className="font-display font-black leading-[0.95]">
           <span
             data-text="DOWNTOWN"
-            className="glitch animate-flicker block text-5xl text-white sm:text-7xl lg:text-8xl"
+            className="block text-5xl text-white sm:text-7xl lg:text-8xl"
           >
             DOWNTOWN
           </span>
           <span
             data-text="GAMING CAFE"
-            className="glitch block bg-gradient-to-r from-[#39ff14] via-[#22d3ee] to-[#a855f7] bg-clip-text text-4xl text-transparent sm:text-6xl lg:text-7xl"
+            className=" block bg-gradient-to-r from-[#39ff14] via-[#22d3ee] to-[#a855f7] bg-clip-text text-4xl text-transparent sm:text-6xl lg:text-7xl"
           >
             GAMING CAFE
           </span>
@@ -136,7 +136,7 @@ export default function Hero() {
       </motion.div>
 
       {/* scroll cue */}
-      <motion.div
+      {/* <motion.div
         aria-hidden
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -150,7 +150,7 @@ export default function Hero() {
         >
           <span className="h-2 w-0.5 rounded-full bg-neon-cyan" />
         </motion.div>
-      </motion.div>
+      </motion.div> */}
     </section>
   );
 }

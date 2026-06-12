@@ -22,7 +22,7 @@ import NeonButton from "./ui/NeonButton";
 const FRAME_COUNT = 60;
 const CHARCOAL = "#121212";
 const frameSrc = (i: number) =>
-  `/ps5-controller/ezgif-frame-${String(i + 1).padStart(3, "0")}.jpg`;
+   `/ps5-controller/ezgif-frame-${String(60 - i).padStart(3, "0")}.jpg`;
 
 export default function BattlestationSequence() {
   const containerRef = useRef<HTMLDivElement>(null);

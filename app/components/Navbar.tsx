@@ -26,12 +26,12 @@ export default function Navbar() {
         <a href="#home" className="group flex items-center gap-2.5">
           {/* ASSET: animated glow logo */}
           <Image
-            src="/ogo_glow-2.gif"
+            src="/logo.gif"
             alt="Downtown Gaming Cafe logo"
             width={150}
             height={100}
             unoptimized
-            className="h-25 w-30 rounded-md object-contain drop-shadow-[0_0_12px_rgba(0,162,255,0.55)]"
+            className="h-25 w-32 rounded-md object-contain"
           />
         </a>
 

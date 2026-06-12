@@ -108,17 +108,17 @@ function GameCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
         )}
 
         {/* accent gradient wash + glow ring on hover */}
-        <div
+        {/* <div
           aria-hidden
           className="absolute inset-0 opacity-60 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-90"
           style={{ background: game.gradient }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent" />
-        <div
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/30 to-transparent" /> */}
+        {/* <div
           aria-hidden
           className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{ boxShadow: `inset 0 0 0 1px rgba(${game.rgb}, 0.7), inset 0 0 40px rgba(${game.rgb}, 0.25)` }}
-        />
+        /> */}
       </div>
 
       {/* meta */}
